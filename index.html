@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>수능 D-Day Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>🎓 수능 D-Day Dashboard</h1>
+
+    <nav>
+        <a href="index.html">홈</a>
+        <a href="planner.html">플래너</a>
+        <a href="motivate.html">동기부여</a>
+    </nav>
+</header>
+
+<div class="container">
+
+    <div class="card">
+        <h2>📅 수능까지 남은 시간</h2>
+        <div id="countdown">계산 중...</div>
+    </div>
+
+    <div class="card">
+        <h2>✅ 오늘의 To-Do List</h2>
+
+        <input
+            type="text"
+            id="todoInput"
+            placeholder="오늘 공부할 내용을 입력하세요">
+
+        <button onclick="addTodo()">추가</button>
+
+        <ul id="todoList"></ul>
+    </div>
+
+    <div class="card">
+        <h2>💬 오늘의 명언</h2>
+        <p id="quote"></p>
+    </div>
+
+    <div class="card">
+        <h2>📝 한 줄 일기</h2>
+
+        <textarea
+            id="diary"
+            rows="5"
+            placeholder="오늘 공부한 내용을 기록해보세요"></textarea>
+
+        <button onclick="saveDiary()">저장</button>
+    </div>
+
+</div>
+
+<script>
+
+const examDate = new Date("2026-11-12T08:40:00");
+
+function updateCountdown(){
+
+    const now = new Date();
+    const gap = examDate - now;
+
+    const days =
+    Math.floor(gap / (1000*60*60*24));
+
+    const hours =
+    Math.floor((gap%(1000*60*60*24))
+    /(1000*60*60));
+
+    const minutes =
+    Math.floor((gap%(1000*60*60))
+    /(1000*60));
+
+    const seconds =
+    Math.floor((gap%(1000*60))
+    /1000);
+
+    document.getElementById("countdown").innerHTML =
+    `${days}일 ${hours}시간 ${minutes}분 ${seconds}초`;
+}
+
+setInterval(updateCountdown,1000);
+updateCountdown();
+
+const quotes = [
+    "오늘 걷지 않으면 내일은 뛰어야 한다.",
+    "포기하지 않는 사람이 결국 이긴다.",
+    "지금의 노력이 미래를 만든다.",
+    "성공은 매일의 작은 반복이다.",
+    "끝까지 버틴 사람이 웃는다.",
+    "1년 뒤의 나를 위해 오늘 공부하자."
+];
+
+document.getElementById("quote").innerText =
+quotes[Math.floor(Math.random()*quotes.length)];
+
+function addTodo(){
+
+    const input =
+    document.getElementById("todoInput");
+
+    if(input.value.trim() === ""){
+        return;
+    }
+
+    const li =
+    document.createElement("li");
+
+    li.innerHTML =
+    `<input type="checkbox"> ${input.value}`;
+
+    document
+    .getElementById("todoList")
+    .appendChild(li);
+
+    saveTodo();
+
+    input.value="";
+}
+
+function saveTodo(){
+
+    localStorage.setItem(
+        "todoList",
+        document.getElementById("todoList").innerHTML
+    );
+}
+
+function saveDiary(){
+
+    const diary =
+    document.getElementById("diary").value;
+
+    localStorage.setItem("diary", diary);
+
+    alert("일기가 저장되었습니다!");
+}
+
+window.onload = function(){
+
+    const savedDiary =
+    localStorage.getItem("diary");
+
+    if(savedDiary){
+        document.getElementById("diary").value =
+        savedDiary;
+    }
+
+    const savedTodo =
+    localStorage.getItem("todoList");
+
+    if(savedTodo){
+        document.getElementById("todoList").innerHTML =
+        savedTodo;
+    }
+}
+
+</script>
+
+</body>
+</html>

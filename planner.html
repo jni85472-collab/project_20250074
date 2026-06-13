@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>학습 플래너</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>📚 학습 플래너</h1>
+
+    <nav>
+        <a href="index.html">홈</a>
+        <a href="planner.html">플래너</a>
+        <a href="motivate.html">동기부여</a>
+    </nav>
+</header>
+
+<div class="container">
+
+    <div class="card">
+        <h2>국어</h2>
+
+        <label>공부 계획</label>
+        <input type="text" placeholder="예) 문학 작품 3개 분석">
+
+        <label>달성률 (%)</label>
+        <input type="number" min="0" max="100"
+               oninput="updateProgress(this,'kor')">
+
+        <progress id="kor" value="0" max="100"></progress>
+        <p id="korText">0%</p>
+    </div>
+
+    <div class="card">
+        <h2>수학</h2>
+
+        <label>공부 계획</label>
+        <input type="text" placeholder="예) 미적분 2단원 문제풀이">
+
+        <label>달성률 (%)</label>
+        <input type="number" min="0" max="100"
+               oninput="updateProgress(this,'math')">
+
+        <progress id="math" value="0" max="100"></progress>
+        <p id="mathText">0%</p>
+    </div>
+
+    <div class="card">
+        <h2>영어</h2>
+
+        <label>공부 계획</label>
+        <input type="text" placeholder="예) 단어 100개 암기">
+
+        <label>달성률 (%)</label>
+        <input type="number" min="0" max="100"
+               oninput="updateProgress(this,'eng')">
+
+        <progress id="eng" value="0" max="100"></progress>
+        <p id="engText">0%</p>
+    </div>
+
+    <div class="card">
+        <h2>탐구</h2>
+
+        <label>공부 계획</label>
+        <input type="text" placeholder="예) 생명과학 개념 정리">
+
+        <label>달성률 (%)</label>
+        <input type="number" min="0" max="100"
+               oninput="updateProgress(this,'sci')">
+
+        <progress id="sci" value="0" max="100"></progress>
+        <p id="sciText">0%</p>
+    </div>
+
+</div>
+
+<script>
+function updateProgress(input, id){
+
+    let value = input.value;
+
+    if(value > 100){
+        value = 100;
+    }
+
+    if(value < 0){
+        value = 0;
+    }
+
+    document.getElementById(id).value = value;
+    document.getElementById(id + "Text").innerText =
+        value + "%";
+}
+</script>
+
+</body>
+</html>
